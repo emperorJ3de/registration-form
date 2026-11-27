@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registration Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Registration Form</h1>
+    <p>Fields with * are required.</p>
+
+    <form id="registrationForm" onsubmit="return validateForm()">
+    
+      <label for="firstName">First Name *</label>
+      <input type="text" id="firstName" required>
+
+      <label for="lastName">Last Name *</label>
+      <input type="text" id="lastName" required>
+
+      <label for="username">Username * (5 to 12 characters)</label>
+      <input type="text" id="username" minlength="5" maxlength="12" required>
+
+      <label for="password">Password * (8 to 16 characters)</label>
+      <input type="password" id="password" minlength="8" maxlength="16" required>
+
+      <label for="confirmPassword">Confirm Password *</label>
+      <input type="password" id="confirmPassword" minlength="8" maxlength="16" required>
+
+      <label for="email">Email </label>
+      <input type="email" id="email" required>
+
+      <label for="mobile">Mobile Number * (numbers only)</label>
+      <input type="text" id="mobile" required>
+
+      <p class="group-title">Gender *</p>
+      <input type="radio" id="male" name="gender" value="Male" required>
+      <label for="male" class="inline">Male</label>
+      <input type="radio" id="female" name="gender" value="Female">
+      <label for="female" class="inline">Female</label>
+
+      <p class="group-title">Language Spoken</p>
+      <input type="checkbox" id="cebuano" name="language" value="Cebuano">
+      <label for="cebuano" class="inline">Cebuano</label>
+      <input type="checkbox" id="tagalog" name="language" value="Tagalog">
+      <label for="tagalog" class="inline">Tagalog</label>
+      <input type="checkbox" id="english" name="language" value="English">
+      <label for="english" class="inline">English</label>
+      <input type="checkbox" id="others" name="language" value="Others">
+      <label for="others" class="inline">Others</label>
+
+      <label for="religion">Religion</label>
+      <select id="religion">
+        <option value="">-- Select religion --</option>
+        <option value="Roman Catholic">Roman Catholic</option>
+        <option value="Islam">Islam</option>
+        <option value="Iglesia ni Cristo">Iglesia ni Cristo</option>
+        <option value="Protestant">Protestant</option>
+        <option value="Others">Others</option>
+      </select>
+
+      <label for="address">Address</label>
+      <textarea id="address" rows="3"></textarea>
+
+      <label for="dob">Date of Birth (DD-MM-YYYY)</label>
+      <input type="text" id="dob" placeholder="DD-MM-YYYY">
+
+      <label for="upload">Resume or Display Picture</label>
+      <input type="file" id="upload">
+
+      <button type="submit">Submit</button>
+
+    </form>
+  </div>
+
+  <script>
+    function validateForm() {
+      var password = document.getElementById("password").value;
+      var confirmPassword = document.getElementById("confirmPassword").value;
+      var mobile = document.getElementById("mobile").value;
+      var dob = document.getElementById("dob").value;
+
+    
+      if (password !== confirmPassword) {
+        alert("Passwords do not match.");
+        return false;
+      }
+
+      var numbersOnly = /^[0-9]+$/;
+      if (!numbersOnly.test(mobile)) {
+        alert("Mobile number should be numbers only.");
+        return false;
+      }
+
+    
+      var dateFormat = /^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-[0-9]{4}$/;
+      if (dob !== "" && !dateFormat.test(dob)) {
+        alert("Date of Birth must be in DD-MM-YYYY format.");
+        return false;
+      }
+
+      // Everything is correct
+      alert("Registration was successfully submitted!");
+      document.getElementById("registrationForm").reset();
+      return false; // stay on the page
+    }
+  </script>
+
+</body>
+</html>
